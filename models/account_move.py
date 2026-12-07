@@ -470,6 +470,13 @@ class AccountMove(models.Model):
                     TagGranTotal.text = '{:.6f}'.format(factura.currency_id.round(factura.amount_total))
 
                 if factura.journal_id.factura_exportacion and factura.move_type == 'out_invoice':
+                    consignatario = factura.consignatario_destinatario_id or factura.partner_id
+                    pais_consignatario = consignatario.country_id.with_context(lang='es_GT').name
+                    if not pais_consignatario:
+                        raise UserError(_(
+                            'Configure el país del consignatario o destinatario '
+                            'antes de certificar la factura de exportación.'
+                        ))
                     dato_impuesto = {'NombreCorto': "IVA",'TotalMontoImpuesto': str(0.00)}
                     #TagTotalImpuesto = etree.SubElement(TagTotalImpuestos,DTE_NS+"TotalImpuesto",dato_impuesto)
                     TagComplementos = etree.SubElement(TagDatosEmision,DTE_NS+"Complementos",{})
@@ -500,6 +507,8 @@ class AccountMove(models.Model):
                     TagDireccionComprador.text = str(factura.direccion_comprador) if factura.direccion_comprador else direccion_comprador
                     TagCodigoComprador = etree.SubElement(TagExportacion,cex+"CodigoComprador",{})
                     TagCodigoComprador.text = str(factura.comprador_id.ref) if factura.comprador_id.ref else "-"
+                    TagPaisConsignatario = etree.SubElement(TagExportacion,cex+"PaisConsignatario",{})
+                    TagPaisConsignatario.text = pais_consignatario
                     TagOtraReferencia = etree.SubElement(TagExportacion,cex+"OtraReferencia",{})
                     TagOtraReferencia.text = str(factura.otra_referencia) if factura.otra_referencia else str(factura.name)
                     if factura.incoterm_exp:

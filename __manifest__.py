@@ -3,7 +3,7 @@
 
 {
     'name': 'INFILE FEL',
-    'version': '18.0.1.1.1',
+    'version': '18.0.1.1.2',
     'category': 'Hidden',
     'sequence': 6,
     'summary': 'Módulo para facturacion en linea INFILE',
