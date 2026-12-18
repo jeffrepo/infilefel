@@ -1,8 +1,16 @@
 # INFILE FEL — Odoo 19
 
-Versión `19.0.1.1.0`, basada en la rama `19.0` de
+Versión `19.0.1.1.1`, basada en la rama `19.0` de
 [jeffrepo/infilefel](https://github.com/jeffrepo/infilefel/tree/19.0), revisión
-`311853c4a86153ac9e28f70f7251145ed0618750`.
+`8589da45f11a09c6c91f6f87a7c43b13c3591941`.
+
+En las facturas de cliente con **Factura exportación** marcada en el diario,
+el complemento FEL envía `PaisConsignatario` con el nombre del país de
+**Consignatario o Destinatario** (`consignatario_destinatario_id.country_id`)
+en español de Guatemala (`es_GT`). Si no se seleccionó un consignatario,
+se usa el cliente de la factura. Si el contacto elegido no tiene país,
+Odoo solicita configurarlo antes de certificar. El nombre debe coincidir
+con el [catálogo de países de la SAT](https://github.com/notificacioneselectfel/Catalogo-FEL/blob/main/XSD/GT_Complemento_Exportaciones-0.1.0.xsd).
 
 Permite agregar frases FEL adicionales a cada factura mediante etiquetas.
 El catálogo es independiente de las frases existentes del diario y de la compañía.
